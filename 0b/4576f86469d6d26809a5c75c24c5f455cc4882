@@ -1,0 +1,43 @@
+README.md
+  s_a874f57d39e6fd::t_141ecdbe629a59 1-18
+src/Payouts/Http/BankClient.cs
+  s_a874f57d39e6fd::t_c1e7490f0386ae 1-23
+src/Payouts/Payouts.csproj
+  s_a874f57d39e6fd::t_e4f643cd2e18f1 1-11
+src/Payouts/Receipts/ReceiptSigner.cs
+  s_a874f57d39e6fd::t_e65ea5c8705c12 1-27
+src/Payouts/Statements/StatementSigner.cs
+  s_a874f57d39e6fd::t_445b889e161207 1-24
+src/Payouts/Storage/DataKeyVault.cs
+  s_a874f57d39e6fd::t_60b010b678e65e 1-45
+src/Payouts/Webhooks/WebhookSigner.cs
+  s_a874f57d39e6fd::t_a85890cd31009d 1-29
+tests/Payouts.Tests/BankClientTests.cs
+  s_a874f57d39e6fd::t_8a5cb6e1771496 1-16
+tests/Payouts.Tests/DataKeyVaultTests.cs
+  s_a874f57d39e6fd::t_78707282a66c5b 1-52
+tests/Payouts.Tests/Payouts.Tests.csproj
+  s_a874f57d39e6fd::t_d157c2fa4673f1 1-24
+tests/Payouts.Tests/ReceiptSignerTests.cs
+  s_a874f57d39e6fd::t_5d18ac87cd07c8 1-19
+tests/Payouts.Tests/StatementSignerTests.cs
+  s_a874f57d39e6fd::t_eabdc791002725 1-28
+tests/Payouts.Tests/WebhookSignerTests.cs
+  s_a874f57d39e6fd::t_7d12b97a157009 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0b4576f86469d6d26809a5c75c24c5f455cc4882",
+  "prompts": {},
+  "sessions": {
+    "s_a874f57d39e6fd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a575a6eb-394f-43e4-96d9-c56b6149f0c7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "rrajesh1979 <rrajesh1979@gmail.com>"
+    }
+  }
+}
