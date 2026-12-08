@@ -1,0 +1,184 @@
+{
+  "schema": "qubit-proof/evidence@1",
+  "id": "9c3eb253-127e-4e2d-b356-c55052346066",
+  "title": "Move 7 findings to post-quantum cryptography",
+  "kind": "rule",
+  "createdAt": "2026-12-08T19:26:40.944Z",
+  "version": "0.1.0",
+  "fixes": [
+    {
+      "title": "Wrap keys with hybrid ML-KEM-768 + X25519",
+      "path": "src/Payouts/Storage/DataKeyVault.cs",
+      "line": 28,
+      "passed": 16,
+      "total": 16
+    },
+    {
+      "title": "Add ML-DSA-65 to signatures",
+      "path": "src/Payouts/Webhooks/WebhookSigner.cs",
+      "line": 27,
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "title": "Add ML-DSA-65 to signatures",
+      "path": "src/Payouts/Statements/StatementSigner.cs",
+      "line": 22,
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "title": "Require TLS 1.3",
+      "path": "src/Payouts/Http/BankClient.cs",
+      "line": 16,
+      "passed": 7,
+      "total": 7
+    }
+  ],
+  "resolves": [
+    {
+      "ruleId": "dotnet-rsa-encrypt",
+      "title": "RSA encryption",
+      "algorithm": "RSA",
+      "family": "encryption",
+      "severity": "critical",
+      "target": "Hybrid ML-KEM-768 + X25519 (FIPS 203)",
+      "path": "src/Payouts/Storage/DataKeyVault.cs",
+      "line": 28
+    },
+    {
+      "ruleId": "dotnet-rsa-encrypt",
+      "title": "RSA encryption",
+      "algorithm": "RSA",
+      "family": "encryption",
+      "severity": "critical",
+      "target": "Hybrid ML-KEM-768 + X25519 (FIPS 203)",
+      "path": "src/Payouts/Storage/DataKeyVault.cs",
+      "line": 42
+    },
+    {
+      "ruleId": "dotnet-sign-data",
+      "title": "RSA, ECDSA or DSA signature",
+      "algorithm": "RSA/ECDSA/DSA",
+      "family": "signature",
+      "severity": "high",
+      "target": "ML-DSA-65 (FIPS 204), alongside the current algorithm during rollout",
+      "path": "src/Payouts/Webhooks/WebhookSigner.cs",
+      "line": 27
+    },
+    {
+      "ruleId": "dotnet-sign-data",
+      "title": "RSA, ECDSA or DSA signature",
+      "algorithm": "RSA/ECDSA/DSA",
+      "family": "signature",
+      "severity": "high",
+      "target": "ML-DSA-65 (FIPS 204), alongside the current algorithm during rollout",
+      "path": "src/Payouts/Webhooks/WebhookSigner.cs",
+      "line": 19
+    },
+    {
+      "ruleId": "dotnet-sign-data",
+      "title": "RSA, ECDSA or DSA signature",
+      "algorithm": "RSA/ECDSA/DSA",
+      "family": "signature",
+      "severity": "medium",
+      "target": "ML-DSA-65 (FIPS 204), alongside the current algorithm during rollout",
+      "path": "src/Payouts/Statements/StatementSigner.cs",
+      "line": 22
+    },
+    {
+      "ruleId": "dotnet-sign-data",
+      "title": "RSA, ECDSA or DSA signature",
+      "algorithm": "RSA/ECDSA/DSA",
+      "family": "signature",
+      "severity": "medium",
+      "target": "ML-DSA-65 (FIPS 204), alongside the current algorithm during rollout",
+      "path": "src/Payouts/Statements/StatementSigner.cs",
+      "line": 17
+    },
+    {
+      "ruleId": "dotnet-tls-min",
+      "title": "TLS below 1.3 allowed",
+      "algorithm": "TLS 1.2 or lower",
+      "family": "tls",
+      "severity": "medium",
+      "target": "TLS 1.3 with the hybrid X25519MLKEM768 key exchange",
+      "path": "src/Payouts/Http/BankClient.cs",
+      "line": 16
+    }
+  ],
+  "proof": {
+    "passed": true,
+    "checks": [
+      {
+        "id": "cb8fe27d-2dca-45fc-a646-64ba74fdd3da",
+        "label": "Wrap keys with hybrid ML-KEM-768 + X25519 (src/Payouts/Storage/DataKeyVault.cs:28): 16 of 16 checks passed",
+        "status": "pass"
+      },
+      {
+        "id": "36d72c39-845b-4233-a9b6-1e032cea5c90",
+        "label": "Add ML-DSA-65 to signatures (src/Payouts/Webhooks/WebhookSigner.cs:27): 14 of 14 checks passed",
+        "status": "pass"
+      },
+      {
+        "id": "86af8766-d892-43cb-9700-1cdf3854cb03",
+        "label": "Add ML-DSA-65 to signatures (src/Payouts/Statements/StatementSigner.cs:22): 10 of 10 checks passed",
+        "status": "pass"
+      },
+      {
+        "id": "dd18d0a2-615a-401a-8b6e-2c24df53feb3",
+        "label": "Require TLS 1.3 (src/Payouts/Http/BankClient.cs:16): 7 of 7 checks passed",
+        "status": "pass"
+      },
+      {
+        "id": "combined-syntax",
+        "label": "The combined patch parses: 7 changed files checked in final form",
+        "status": "pass"
+      },
+      {
+        "id": "combined-rescan",
+        "label": "Rescanning the combined patch finds none of the fixed call sites",
+        "status": "pass"
+      }
+    ]
+  },
+  "rollback": "KEY_WRAP_MODE=rsa, PQ_SIGN_MODE=classical, TLS_MIN_VERSION=TLSv1.2",
+  "files": [
+    {
+      "path": "src/Payouts/Http/BankClient.cs",
+      "added": false,
+      "sha256": "e46117100ecb8136c5d81dd7219b16d5a09902a88c72c2ec8d187ff5a6c8171a"
+    },
+    {
+      "path": "src/Payouts/Payouts.csproj",
+      "added": false,
+      "sha256": "86ae97524782b7a02f3fb60a10a69406dad46a2af20488e40c1dac9cd576895c"
+    },
+    {
+      "path": "src/Payouts/Statements/StatementSigner.cs",
+      "added": false,
+      "sha256": "1a09548f72d4e4e3450b56765f9ee792948daee0c7fd2da2e3bd43bbe87d2878"
+    },
+    {
+      "path": "src/Payouts/Storage/DataKeyVault.cs",
+      "added": false,
+      "sha256": "6ec617eb4c9a6376a56b32fa6c78b01cdd2d761bb1e5c598b2d9b5fe69542fe2"
+    },
+    {
+      "path": "src/Payouts/Webhooks/WebhookSigner.cs",
+      "added": false,
+      "sha256": "86e66bf75d4d207ee89424cc2f99df567d44348d9eef77d0dc34944027ff65a1"
+    },
+    {
+      "path": "src/Payouts/QubitProof/PqKeyWrap.cs",
+      "added": true,
+      "sha256": "10ca04b3c43427021668cdc4a02f407a060f6a712e56c1740c91ab8b925c2b44"
+    },
+    {
+      "path": "src/Payouts/QubitProof/PqSign.cs",
+      "added": true,
+      "sha256": "d6415e61f8c1a90e04a2f3239aea7b47f5bf4d1f0ded5c911e78093261313ced"
+    }
+  ],
+  "helpers": []
+}
