@@ -13,7 +13,8 @@ public static class BankClient
             PooledConnectionLifetime = TimeSpan.FromMinutes(5),
             SslOptions = new SslClientAuthenticationOptions
             {
-                EnabledSslProtocols = SslProtocols.Tls12,
+                // TLS 1.3 allows hybrid post-quantum key exchange where the OS offers it. TLS_MIN_VERSION=TLSv1.2 rolls back.
+                EnabledSslProtocols = (global::System.Environment.GetEnvironmentVariable("TLS_MIN_VERSION") == "TLSv1.2" ? SslProtocols.Tls12 : SslProtocols.Tls13),
             },
         };
     }

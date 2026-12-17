@@ -16,7 +16,7 @@ public sealed class WebhookSigner
     public string Sign(string payload)
     {
         byte[] body = Encoding.UTF8.GetBytes(payload);
-        byte[] signature = _signingKey.SignData(body, HashAlgorithmName.SHA256);
+        byte[] signature = PqSign.SignData(_signingKey, body, HashAlgorithmName.SHA256);
         return Convert.ToBase64String(signature);
     }
 
@@ -24,6 +24,6 @@ public sealed class WebhookSigner
     {
         byte[] body = Encoding.UTF8.GetBytes(payload);
         byte[] signature = Convert.FromBase64String(signatureHeader);
-        return _signingKey.VerifyData(body, signature, HashAlgorithmName.SHA256);
+        return PqSign.VerifyData(_signingKey, body, signature, HashAlgorithmName.SHA256);
     }
 }
