@@ -25,7 +25,7 @@ public sealed class DataKeyVault
         {
             aes.Encrypt(nonce, batch, ciphertext, tag);
         }
-        byte[] wrappedKey = _rsa.Encrypt(dataKey, RSAEncryptionPadding.OaepSHA256);
+        byte[] wrappedKey = PqKeyWrap.Wrap(_rsa, dataKey, RSAEncryptionPadding.OaepSHA256);
         return new SealedBatch(wrappedKey, nonce, ciphertext, tag);
     }
 
@@ -39,7 +39,7 @@ public sealed class DataKeyVault
     }
 
     public byte[] UnwrapKey(byte[] wrappedKey) =>
-        _rsa.Decrypt(wrappedKey, RSAEncryptionPadding.OaepSHA256);
+        PqKeyWrap.Unwrap(_rsa, wrappedKey, RSAEncryptionPadding.OaepSHA256);
 }
 
 public sealed record SealedBatch(byte[] WrappedKey, byte[] Nonce, byte[] Ciphertext, byte[] Tag);

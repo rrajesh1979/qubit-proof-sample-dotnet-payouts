@@ -14,11 +14,11 @@ public sealed class StatementSigner
 
     public byte[] Sign(byte[] statement)
     {
-        return _rsa.SignData(statement, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+        return PqSign.SignData(_rsa, statement, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
     }
 
     public bool Verify(byte[] statement, byte[] signature)
     {
-        return _rsa.VerifyData(statement, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+        return PqSign.VerifyData(_rsa, statement, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
     }
 }
